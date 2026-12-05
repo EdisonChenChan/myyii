@@ -9,7 +9,7 @@ pipeline {
         KEEP      = '5'   // 保留最近 5 个版本，其余清掉
 	PATH     = "/opt/homebrew/bin:/usr/local/bin:/usr/bin:/bin:/usr/sbin:/sbin"
         PHP      = '/opt/homebrew/bin/php'
-        COMPOSER = '/opt/homebrew/bin/composer'
+        COMPOSER_BIN = '/opt/homebrew/bin/composer'
     }
 
     stages {
@@ -39,7 +39,7 @@ pipeline {
         stage('Composer deps') {
             steps {
                 dir("${RELEASE_PATH}") {
-		    sh "${COMPOSER} install --no-dev --no-interaction --optimize-autoloader"
+		    sh "${COMPOSER_BIN} install --no-dev --no-interaction --optimize-autoloader"
                 }
             }
         }

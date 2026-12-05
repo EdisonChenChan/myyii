@@ -9,6 +9,7 @@ pipeline {
         KEEP      = '5'   // 保留最近 5 个版本，其余清掉
     }
 
+    COMPOSER  = '/opt/homebrew/bin/composer'
     stages {
         stage('Prepare release dir') {
             steps {
@@ -36,7 +37,7 @@ pipeline {
         stage('Composer deps') {
             steps {
                 dir("${RELEASE_PATH}") {
-                    sh 'composer install --no-dev --no-interaction --optimize-autoloader'
+		    sh "${COMPOSER} install --no-dev --no-interaction --optimize-autoloader"
                 }
             }
         }

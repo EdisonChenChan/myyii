@@ -39,7 +39,7 @@ pipeline {
         stage('Composer deps') {
             steps {
                 dir("${RELEASE_PATH}") {
-		    sh "${COMPOSER_BIN} install --no-dev --no-interaction --optimize-autoloader"
+		    sh "${COMPOSER_BIN} install  --no-interaction --optimize-autoloader"
                 }
             }
         }

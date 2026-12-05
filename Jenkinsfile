@@ -7,7 +7,9 @@ pipeline {
         SHARED    = "${BASE}/shared"
         CURRENT   = "${BASE}/current"
         KEEP      = '5'   // 保留最近 5 个版本，其余清掉
-        COMPOSER  = '/opt/homebrew/bin/composer'
+	PATH     = "/opt/homebrew/bin:/usr/local/bin:/usr/bin:/bin:/usr/sbin:/sbin"
+        PHP      = '/opt/homebrew/bin/php'
+        COMPOSER = '/opt/homebrew/bin/composer'
     }
 
     stages {

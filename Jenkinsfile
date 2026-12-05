@@ -70,15 +70,15 @@ pipeline {
 
 stage('Symlink current (atomic switch)') {
     steps {
-        sh """
+        sh '''
             set -e
 
-            ln -sfn ${RELEASE_PATH}/web ${CURRENT}.new
+            ln -sfn "$RELEASE_PATH/web" "$CURRENT.new"
 
-            mv -fh ${CURRENT}.new ${CURRENT}
+            mv -fh "$CURRENT.new" "$CURRENT"
 
-            echo "current -> \\$(readlink ${CURRENT})"
-        """
+            echo "current -> $(readlink "$CURRENT")"
+        '''
     }
 }
         stage('Cleanup old releases') {

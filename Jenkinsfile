@@ -67,20 +67,20 @@ pipeline {
                 }
             }
         }
-	stage('Symlink current (atomic switch)') {
+
+stage('Symlink current (atomic switch)') {
     steps {
         sh """
-          set -e
-          # 先建新链接（指向目录的 symlink，必须加 -n 避免被当作目录）
-          ln -sfn ${RELEASE_PATH}/web ${CURRENT}.new
-          # macOS 的 mv 没有 -T：先删旧链接再改名，才是真正替换 current 本身
-          rm -f ${CURRENT}
-          mv -f ${CURRENT}.new ${CURRENT}
-          echo "current -> \\$(readlink ${CURRENT})"
+            set -e
+
+            ln -sfn ${RELEASE_PATH}/web ${CURRENT}.new
+
+            mv -fh ${CURRENT}.new ${CURRENT}
+
+            echo "current -> \\$(readlink ${CURRENT})"
         """
     }
 }
-
         stage('Cleanup old releases') {
             steps {
                 sh '''

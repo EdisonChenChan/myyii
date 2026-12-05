@@ -7,9 +7,9 @@ pipeline {
         SHARED    = "${BASE}/shared"
         CURRENT   = "${BASE}/current"
         KEEP      = '5'   // 保留最近 5 个版本，其余清掉
+        COMPOSER  = '/opt/homebrew/bin/composer'
     }
 
-    COMPOSER  = '/opt/homebrew/bin/composer'
     stages {
         stage('Prepare release dir') {
             steps {

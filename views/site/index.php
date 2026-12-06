@@ -17,7 +17,7 @@ $this->params['meta_keywords'] = 'yii, yii2, php, framework, web application, hi
             'class' => 'd-none d-lg-block position-absolute hero-logo',
         ]) ?>
         <div class="position-relative">
-            <h1 class="display-5 fw-bold mb-3">11:39 changed version for Build with Yii Framework</h1>
+            <h1 class="display-5 fw-bold mb-3">11:43 changed version for Build with Yii Framework</h1>
             <p class="lead opacity-75 mb-4 hero-lead">
                 A high-performance PHP framework best for developing web applications.
                 Fast, secure, and professional.
